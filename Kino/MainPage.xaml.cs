@@ -7,6 +7,7 @@ namespace Kino
     {
         ObservableCollection<Snacks> snacksCollectionList = [];
         List<Snacks> snackList = new List<Snacks>();
+        decimal fullPrice = 0m;
         public MainPage()
         {
             InitializeComponent();
@@ -32,7 +33,7 @@ namespace Kino
             SelectedSnackPicker.ItemsSource = fetchedSnackList;
         }
 
-        private string selectedSnack { get; set; } = ""; 
+        private string selectedSnack { get; set; } = "";
         //private void OnSnackSelect(object sender, EventArgs e)
         //{
         //    var picker = (Picker)sender;
@@ -41,7 +42,7 @@ namespace Kino
         //    if (selectedIndex != -1)
         //    {
         //        //snacks.Add((string)picker.ItemsSource[selectedIndex]);
-                
+
         //    }
         //}
         private void OnAddSnack(object? sender, EventArgs e)
@@ -51,8 +52,13 @@ namespace Kino
             //    snacksCollectionList.Add(selectedSnack);
             //}
             int selectedSnackIndex = SelectedSnackPicker.SelectedIndex;
-                if (SelectedSnackPicker.SelectedIndex != -1) { snacksCollectionList.Add(snackList[selectedSnackIndex]); }
-
+            if (SelectedSnackPicker.SelectedIndex != -1) 
+            {
+                Snacks snak = snackList[selectedSnackIndex];
+                snacksCollectionList.Add(snak);
+                fullPrice = fullPrice + snak.Price;
+                finalPriceForSnacks.Text = $"Price for snacks: {fullPrice.ToString()} zł";
+            }
 
             //if (SelectedSnackPicker.SelectedItem is Snacks selectedItem){
             //    snacksCollectionList.Add(selectedItem);}
@@ -67,7 +73,10 @@ namespace Kino
         }
         private void OnCheckout(object? sender, EventArgs e)
         {
-
+            string fullname = FullName.Text;
+            string selectedFilm = (string)FilmPicker.SelectedItem;
+            double ticketAmount = TicketAmount.Value;
+            decimal fullPriceForSnacks = fullPrice;
         }
     }
 }

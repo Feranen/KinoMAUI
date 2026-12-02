@@ -48,10 +48,9 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+            <Label x:Name="finalPriceForSnacks"></Label>
             <Button x:Name="Checkout" Text="Checkout" Clicked="OnCheckout"></Button>
-            <Label x:Name="fdg"></Label>
             
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
