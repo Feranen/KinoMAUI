@@ -10,7 +10,7 @@ public partial class TicketPage : ContentPage
 		InitializeComponent();
 		BindingContext = res;
 	}
-    private async void Back(object sender, EventArgs e)
+    private async void GetBack(object sender, EventArgs e)
     {
         await Navigation.PopAsync();
     }
