@@ -50,6 +50,7 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
             <Label x:Name="finalPriceForSnacks"></Label>
+            <Label x:Name="finalPriceForEverything"></Label>
             <Button x:Name="Checkout" Text="Checkout" Clicked="OnCheckout"></Button>
             
         </VerticalStackLayout>

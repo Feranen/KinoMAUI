@@ -64,11 +64,15 @@ namespace Kino
                 if (isDiscount == true)
                 {
                     calculatedPrice = fullPrice - (fullPrice * 0.20m);
-                } else
+                    finalprice = (fullPrice + 25) * 0.80m;
+                }
+                else
                 {
                     calculatedPrice = fullPrice;
+                    finalprice = (fullPrice + 25);
                 }
                 finalPriceForSnacks.Text = $"Price for snacks: {calculatedPrice.ToString()} zł";
+                finalPriceForEverything.Text = $"Price for everything: {finalprice.ToString()} zł";
             }
 
             //if (SelectedSnackPicker.SelectedItem is Snacks selectedItem){
@@ -79,19 +83,22 @@ namespace Kino
 
 
         bool isDiscount = false;
+        decimal finalprice = 0m;
         private void StudentDiscount(object? sender, EventArgs e)
         {
             isDiscount = Student.IsToggled;
             if (isDiscount == true)
             {
                 calculatedPrice = fullPrice - (fullPrice * 0.20m);
+                finalprice = (fullPrice + 25) * 0.80m; 
             }
             else
             {
                 calculatedPrice = fullPrice;
+                finalprice = (fullPrice + 25);
             }
             finalPriceForSnacks.Text = $"Price for snacks: {calculatedPrice.ToString()} zł";
-
+            finalPriceForEverything.Text = $"Price for everything: {finalprice.ToString()} zł";
         }
         private async void OnCheckout(object? sender, EventArgs e)
         {
@@ -99,11 +106,11 @@ namespace Kino
             string fullname = FullName.Text;
             string selectedFilm = (string)FilmPicker.SelectedItem;
             double ticketAmount = TicketAmount.Value;
-            decimal fullPriceForSnacks = calculatedPrice;
+            decimal fullPriceForSnacks = finalprice;
 
             if (!string.IsNullOrWhiteSpace(fullname) && !string.IsNullOrWhiteSpace(selectedFilm))
             {
-                Reservation reservation = new Reservation(fullname, selectedFilm, ticketAmount, snackClassSend, fullPriceForSnacks);
+                Reservation reservation = new Reservation(fullname, selectedFilm, ticketAmount, snackClassSend, fullPriceForSnacks, finalprice);
                 await Navigation.PushAsync(new TicketPage(reservation));
             }
 
