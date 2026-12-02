@@ -22,5 +22,7 @@
         <Label Text="{Binding SnackPrice, StringFormat='Snack price: {0:F2}'}"></Label>
         <Label Text="{Binding Finalprice, StringFormat='Final price: {0:F2}'}"></Label>
 
+        <Button Clicked="GetBack" Text="Back"></Button>
+
     </VerticalStackLayout>
 </ContentPage>
