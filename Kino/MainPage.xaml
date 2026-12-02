@@ -31,17 +31,26 @@
                 ThumbColor="Green"
                 Toggled="StudentDiscount"/>
             </HorizontalStackLayout>
-            <Picker x:Name="SelectedSnack" Title="Select a snack">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Popcorn</x:String>
-                        <x:String>Water (0.5l)</x:String>
-                        <x:String>Soda (.75l)</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-            </Picker>
-
+            <HorizontalStackLayout Spacing="25">
+                <Picker x:Name="SelectedSnackPicker" Title="Select a snack" HorizontalOptions="Fill" WidthRequest="200"></Picker>
+                <Button x:Name="AddSnack" Text="Add snack" Clicked="OnAddSnack" ></Button>
+            </HorizontalStackLayout>
+            <CollectionView x:Name="SnacksCollection">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Span="2" Orientation="Vertical" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout>
+                            <Label Text="{Binding Name} "></Label>
+                            <Label Text="{Binding Price, StringFormat=' Price: {0:F2} zł'}"></Label>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
             <Button x:Name="Checkout" Text="Checkout" Clicked="OnCheckout"></Button>
+            <Label x:Name="fdg"></Label>
+            
         </VerticalStackLayout>
     </ScrollView>
 
