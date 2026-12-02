@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kino.MainPage"
+             Title="Tickets">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Entry x:Name="FullName" Placeholder="Your full name"></Entry>
+            <Picker x:Name="FilmPicker" Title="Select a film">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Prey</x:String>
+                        <x:String>Zootopia</x:String>
+                        <x:String>Zootopia 2</x:String>
+                        <x:String>Toy Story</x:String>
+                        <x:String>Lalka</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <HorizontalStackLayout Spacing="25">
+                <Label Text="{Binding Source={x:Reference TicketAmount}, Path=Value, StringFormat='Ticket Amount: {0:F0}'}"></Label>
+                <Stepper Minimum="1" Maximum="6" x:Name="TicketAmount"></Stepper>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Student Discount(-20%): "></Label>
+                <Switch OffColor="GhostWhite"
+                OnColor="Orange"
+                ThumbColor="Green"
+                Toggled="StudentDiscount"/>
+            </HorizontalStackLayout>
+            <Picker x:Name="SelectedSnack" Title="Select a snack">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Popcorn</x:String>
+                        <x:String>Water (0.5l)</x:String>
+                        <x:String>Soda (.75l)</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button x:Name="Checkout" Text="Checkout" Clicked="OnCheckout"></Button>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
