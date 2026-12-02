@@ -29,7 +29,8 @@
                 <Switch OffColor="GhostWhite"
                 OnColor="Orange"
                 ThumbColor="Green"
-                Toggled="StudentDiscount"/>
+                Toggled="StudentDiscount"
+                        x:Name="Student"/>
             </HorizontalStackLayout>
             <HorizontalStackLayout Spacing="25">
                 <Picker x:Name="SelectedSnackPicker" Title="Select a snack" HorizontalOptions="Fill" WidthRequest="200"></Picker>

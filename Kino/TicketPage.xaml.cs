@@ -1,9 +1,13 @@
+using Kino.Models;
+using System.Reflection.Metadata;
+
 namespace Kino;
 
 public partial class TicketPage : ContentPage
 {
-	public TicketPage()
+	public TicketPage(Reservation res)
 	{
 		InitializeComponent();
+		BindingContext = res;
 	}
 }

@@ -7,6 +7,7 @@ namespace Kino
     {
         ObservableCollection<Snacks> snacksCollectionList = [];
         List<Snacks> snackList = new List<Snacks>();
+        List<Snacks> snackClassSend = new List<Snacks>();
         decimal fullPrice = 0m;
         public MainPage()
         {
@@ -45,6 +46,7 @@ namespace Kino
 
         //    }
         //}
+        decimal calculatedPrice = 0m;
         private void OnAddSnack(object? sender, EventArgs e)
         {
             //if (!string.IsNullOrWhiteSpace(selectedSnack))
@@ -56,8 +58,17 @@ namespace Kino
             {
                 Snacks snak = snackList[selectedSnackIndex];
                 snacksCollectionList.Add(snak);
+                snackClassSend.Add(snak);
+
                 fullPrice = fullPrice + snak.Price;
-                finalPriceForSnacks.Text = $"Price for snacks: {fullPrice.ToString()} zł";
+                if (isDiscount == true)
+                {
+                    calculatedPrice = fullPrice - (fullPrice * 0.20m);
+                } else
+                {
+                    calculatedPrice = fullPrice;
+                }
+                finalPriceForSnacks.Text = $"Price for snacks: {calculatedPrice.ToString()} zł";
             }
 
             //if (SelectedSnackPicker.SelectedItem is Snacks selectedItem){
@@ -67,16 +78,35 @@ namespace Kino
         }
 
 
+        bool isDiscount = false;
         private void StudentDiscount(object? sender, EventArgs e)
         {
-            
+            isDiscount = Student.IsToggled;
+            if (isDiscount == true)
+            {
+                calculatedPrice = fullPrice - (fullPrice * 0.20m);
+            }
+            else
+            {
+                calculatedPrice = fullPrice;
+            }
+            finalPriceForSnacks.Text = $"Price for snacks: {calculatedPrice.ToString()} zł";
+
         }
-        private void OnCheckout(object? sender, EventArgs e)
+        private async void OnCheckout(object? sender, EventArgs e)
         {
+
             string fullname = FullName.Text;
             string selectedFilm = (string)FilmPicker.SelectedItem;
             double ticketAmount = TicketAmount.Value;
-            decimal fullPriceForSnacks = fullPrice;
+            decimal fullPriceForSnacks = calculatedPrice;
+
+            if (!string.IsNullOrWhiteSpace(fullname) && !string.IsNullOrWhiteSpace(selectedFilm))
+            {
+                Reservation reservation = new Reservation(fullname, selectedFilm, ticketAmount, snackClassSend, fullPriceForSnacks);
+                await Navigation.PushAsync(new TicketPage(reservation));
+            }
+
         }
     }
 }
